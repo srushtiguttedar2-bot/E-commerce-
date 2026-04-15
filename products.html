@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse A2B Exports' full catalog — premium Indian spices, teas, textiles, jewellery, handicrafts and leather goods. Filter by category, price and rating.">
+  <title>All Products — A2B Exports</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/images/logo.png" type="image/png">
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div class="page-loader" id="page-loader">
+  <div class="loader-logo">A2B</div>
+  <div class="loader-bar"><div class="loader-progress"></div></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar" role="navigation">
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/images/logo.png" alt="A2B Exports" class="nav-logo-img">
+      <div class="nav-logo-text">
+        <div class="brand-name">A2B</div>
+        <div class="brand-sub">Exports</div>
+      </div>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html"    class="nav-link">Home</a></li>
+      <li><a href="products.html" class="nav-link active">Products</a></li>
+      <li><a href="index.html#categories" class="nav-link">Categories</a></li>
+      <li><a href="index.html#about"      class="nav-link">About</a></li>
+      <li><a href="index.html#contact"    class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" data-open-search id="search-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="nav-icon-btn" data-open-cart id="cart-btn" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count" style="display:none">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobile-nav">
+  <div class="mobile-nav-inner">
+    <div class="mobile-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search products…" aria-label="Search">
+    </div>
+    <a href="index.html"    class="mobile-nav-link">🏠 Home</a>
+    <a href="products.html" class="mobile-nav-link active">🛍️ Products</a>
+    <a href="index.html#categories" class="mobile-nav-link">📦 Categories</a>
+    <a href="index.html#about"      class="mobile-nav-link">ℹ️ About</a>
+    <a href="index.html#contact"    class="mobile-nav-link">📞 Contact</a>
+    <div class="mobile-nav-divider"></div>
+    <button class="btn btn-primary btn-full" data-open-cart>🛒 View Cart</button>
+  </div>
+</div>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="search-overlay">
+  <div class="search-overlay-inner">
+    <form class="search-form">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="search-input" type="text" placeholder="Search products…" autocomplete="off" aria-label="Search">
+      <button type="button" class="search-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </form>
+    <div class="search-hints">
+      <span class="search-hint-label">Popular:</span>
+      <span class="search-hint-tag">Saffron</span>
+      <span class="search-hint-tag">Darjeeling Tea</span>
+      <span class="search-hint-tag">Silk Saree</span>
+      <span class="search-hint-tag">Brass Lamp</span>
+    </div>
+  </div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cart-overlay"></div>
+<aside class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <div class="cart-title">🛒 Shopping Cart</div>
+    <button class="cart-close-btn" id="cart-close" aria-label="Close cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-summary-row"><span>Subtotal</span><span class="cart-subtotal">₹0</span></div>
+    <div class="cart-summary-row"><span>Shipping</span><span class="cart-shipping">₹199</span></div>
+    <div class="cart-summary-row"><span>GST (18%)</span><span class="cart-tax">₹0</span></div>
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-price cart-total">₹0</span>
+    </div>
+    <div class="cart-checkout-actions">
+      <a href="checkout.html" class="btn btn-primary btn-full">Proceed to Checkout →</a>
+      <button class="btn btn-ghost btn-full" onclick="closeCart()">Continue Shopping</button>
+    </div>
+  </div>
+</aside>
+
+<!-- MOBILE FILTER DRAWER -->
+<div class="cart-overlay" id="filter-overlay" style="z-index:1150"></div>
+<div class="filter-drawer" id="filter-drawer" role="dialog" aria-label="Product filters">
+  <div class="filter-drawer-header">
+    <span style="font-weight:700;color:var(--clr-white)">🎛️ Filters</span>
+    <button id="filter-drawer-close" class="cart-close-btn" aria-label="Close filters">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div id="mobile-filter-content"></div>
+  <div style="margin-top:auto;padding-top:1rem;display:flex;gap:0.75rem">
+    <button class="btn btn-ghost btn-full" id="filter-clear-mobile">Clear All</button>
+    <button class="btn btn-primary btn-full" id="filter-apply-mobile">Apply</button>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="section-tag">Our Catalog</div>
+    <h1 class="section-title">All Products</h1>
+    <p class="section-subtitle">Browse <span id="total-count" style="color:var(--clr-gold);font-weight:700">8</span> premium export-quality products from India's finest artisans.</p>
+  </div>
+</div>
+
+<!-- CATALOG LAYOUT -->
+<div class="container">
+  <div class="catalog-layout">
+
+    <!-- DESKTOP FILTER SIDEBAR -->
+    <aside class="filter-sidebar" id="filter-sidebar" aria-label="Filter products">
+      <div class="filter-panel" id="desktop-filter-panel"></div>
+    </aside>
+
+    <!-- PRODUCT CATALOG -->
+    <main>
+      <!-- Toolbar -->
+      <div class="catalog-toolbar">
+        <div class="catalog-count">
+          Showing <span id="showing-count">8</span> of <span id="total-count-2">8</span> products
+        </div>
+        <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap">
+          <!-- Mobile Filter Btn -->
+          <button class="btn btn-ghost btn-sm mobile-filter-btn" id="mobile-filter-btn" aria-label="Open filters">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            Filters
+          </button>
+          <div class="catalog-sort">
+            <span class="sort-label">Sort:</span>
+            <select class="sort-select" id="sort-select" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Best Rated</option>
+              <option value="discount">Biggest Discount</option>
+              <option value="newest">Newest</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="products-grid" id="catalog-products-grid"></div>
+
+      <!-- Pagination -->
+      <div id="pagination" style="display:flex;justify-content:center;gap:0.5rem;margin-top:2rem;flex-wrap:wrap"></div>
+    </main>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="nav-logo" style="margin-bottom:1rem">
+          <img src="assets/images/logo.png" alt="A2B Exports" class="nav-logo-img">
+          <div class="nav-logo-text"><div class="brand-name">A2B</div><div class="brand-sub">Exports</div></div>
+        </a>
+        <p class="footer-desc">India's premier online export marketplace, connecting global buyers with India's finest artisans.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="index.html" class="footer-link">Home</a></li>
+          <li><a href="products.html" class="footer-link">All Products</a></li>
+          <li><a href="index.html#about" class="footer-link">About Us</a></li>
+          <li><a href="index.html#contact" class="footer-link">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Categories</div>
+        <ul class="footer-links">
+          <li><a href="?category=spices" class="footer-link">🌶️ Spices &amp; Oils</a></li>
+          <li><a href="?category=teas" class="footer-link">🍵 Premium Teas</a></li>
+          <li><a href="?category=textiles" class="footer-link">🧵 Textiles</a></li>
+          <li><a href="?category=jewelry" class="footer-link">💎 Jewellery</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contact</div>
+        <p class="footer-desc">📍 Mumbai, India<br>📞 +91 98765 43210<br>✉️ hello@a2bexports.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2024 A2B Exports Pvt. Ltd.</p>
+      <div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Returns</a></div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<div class="toast-container" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+/* ── Products Page Logic ── */
+(function initCatalog() {
+  const grid = document.getElementById('catalog-products-grid');
+  const sortSelect = document.getElementById('sort-select');
+  const showingCount = document.getElementById('showing-count');
+  const totalCount2 = document.getElementById('total-count-2');
+  const totalCount = document.getElementById('total-count');
+
+  // ── State ──
+  let state = {
+    category: 'all',
+    search: '',
+    sort: 'featured',
+    minPrice: 0,
+    maxPrice: 25000,
+    minRating: 0,
+  };
+
+  // ── Read URL Params ──
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('category')) state.category = params.get('category');
+  if (params.get('search'))   state.search = params.get('search').toLowerCase();
+
+  // ── Filter Products ──
+  function getFiltered() {
+    let list = [...PRODUCTS];
+    if (state.category !== 'all') list = list.filter(p => p.categorySlug === state.category);
+    if (state.search) list = list.filter(p =>
+      p.name.toLowerCase().includes(state.search) ||
+      p.category.toLowerCase().includes(state.search) ||
+      p.tags.some(t => t.includes(state.search))
+    );
+    list = list.filter(p => p.price >= state.minPrice && p.price <= state.maxPrice);
+    list = list.filter(p => p.rating >= state.minRating);
+
+    // Sort
+    switch (state.sort) {
+      case 'price-asc':   list.sort((a, b) => a.price - b.price); break;
+      case 'price-desc':  list.sort((a, b) => b.price - a.price); break;
+      case 'rating':      list.sort((a, b) => b.rating - a.rating); break;
+      case 'discount':    list.sort((a, b) => b.discount - a.discount); break;
+      case 'newest':      list.sort((a, b) => b.id - a.id); break;
+    }
+    return list;
+  }
+
+  // ── Render Products ──
+  function renderProducts() {
+    const filtered = getFiltered();
+    showingCount.textContent = filtered.length;
+    totalCount2.textContent = PRODUCTS.length;
+    if (totalCount) totalCount.textContent = PRODUCTS.length;
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--clr-text-muted)">
+          <div style="font-size:3rem;margin-bottom:1rem">🔍</div>
+          <div style="font-size:1.1rem;font-weight:600;color:var(--clr-white);margin-bottom:0.5rem">No products found</div>
+          <p>Try adjusting your filters or search query.</p>
+          <button class="btn btn-outline" style="margin-top:1.5rem" onclick="clearAllFilters()">Clear All Filters</button>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map((p, i) => `
+      <div class="product-card" style="animation:fadeInUp 0.5s ${i * 0.06}s both">
+        <div class="product-img-wrap">
+          <img src="${p.image}" alt="${p.name}" loading="lazy">
+          <div class="product-badges">
+            <span class="badge badge-${p.badgeType}">${p.badge}</span>
+            ${p.discount ? `<span class="badge badge-error">−${p.discount}%</span>` : ''}
+          </div>
+          <div class="product-actions-overlay">
+            <button class="product-action-btn" onclick="Cart.add(${p.id})">🛒 Add to Cart</button>
+            <button class="product-action-btn" onclick="window.location.href='product-detail.html?id=${p.id}'">👁 View</button>
+            <button class="product-action-btn wishlist-btn ${Wishlist.has(p.id)?'active':''}"
+              data-wishlist="${p.id}" onclick="Wishlist.toggle(${p.id})">
+              ${Wishlist.has(p.id)?'❤️':'🤍'}
+            </button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">${p.category}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-rating">
+            <div class="stars">${renderStars(p.rating)}</div>
+            <span class="rating-count">(${p.reviews})</span>
+          </div>
+          <div class="product-price-row">
+            <div class="product-price">
+              <span class="price-current">${formatINR(p.price)}</span>
+              ${p.originalPrice?`<span class="price-original">${formatINR(p.originalPrice)}</span>`:''}
+            </div>
+            <button class="add-to-cart-btn" onclick="Cart.add(${p.id})" title="Add to cart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  // ── Render Filters ──
+  function renderFilters(containerId) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.innerHTML = `
+      <!-- Category Filter -->
+      <div class="filter-section">
+        <div class="filter-section-title">Category</div>
+        <div class="filter-checkboxes">
+          ${CATEGORIES.map(c => `
+            <label class="filter-check">
+              <input type="radio" name="cat-${containerId}" value="${c.slug}"
+                ${state.category === c.slug ? 'checked' : ''}
+                onchange="setCategoryFilter('${c.slug}')">
+              <span class="filter-check-label">${c.icon} ${c.name}</span>
+              <span class="filter-check-count">${c.count}</span>
+            </label>`).join('')}
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-section-title">Price Range</div>
+        <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--clr-text-muted);margin-bottom:0.5rem">
+          <span>${formatINR(state.minPrice)}</span>
+          <span>${formatINR(state.maxPrice)}</span>
+        </div>
+        <input type="range" class="filter-range" min="0" max="25000" step="500"
+          value="${state.maxPrice}" oninput="setMaxPrice(this.value)" aria-label="Maximum price">
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-section-title">Minimum Rating</div>
+        <div class="filter-checkboxes">
+          ${[4.5,4,3.5,0].map(r => `
+            <label class="filter-check">
+              <input type="radio" name="rating-${containerId}" value="${r}"
+                ${state.minRating === r ? 'checked' : ''}
+                onchange="setRatingFilter(${r})">
+              <span class="filter-check-label">${r === 0 ? 'All Ratings' : `${r}+ ⭐`}</span>
+            </label>`).join('')}
+        </div>
+      </div>
+
+      <button class="btn btn-ghost btn-full btn-sm" onclick="clearAllFilters()" style="margin-top:0.5rem">
+        Reset Filters
+      </button>`;
+  }
+
+  window.setCategoryFilter = (slug) => {
+    state.category = slug;
+    renderProducts();
+    renderFilters('desktop-filter-panel');
+    renderFilters('mobile-filter-content');
+  };
+
+  window.setMaxPrice = (val) => {
+    state.maxPrice = parseInt(val);
+    renderProducts();
+    renderFilters('desktop-filter-panel');
+    renderFilters('mobile-filter-content');
+  };
+
+  window.setRatingFilter = (r) => {
+    state.minRating = r;
+    renderProducts();
+    renderFilters('desktop-filter-panel');
+    renderFilters('mobile-filter-content');
+  };
+
+  window.clearAllFilters = () => {
+    state = { category: 'all', search: '', sort: 'featured', minPrice: 0, maxPrice: 25000, minRating: 0 };
+    sortSelect.value = 'featured';
+    renderProducts();
+    renderFilters('desktop-filter-panel');
+    renderFilters('mobile-filter-content');
+  };
+
+  // Sort
+  sortSelect?.addEventListener('change', () => {
+    state.sort = sortSelect.value;
+    renderProducts();
+  });
+
+  // Mobile Filter Drawer
+  const filterDrawer = document.getElementById('filter-drawer');
+  const filterOverlay = document.getElementById('filter-overlay');
+  const mobileFilterBtn = document.getElementById('mobile-filter-btn');
+  const filterDrawerClose = document.getElementById('filter-drawer-close');
+
+  window.closeMobileFilter = () => {
+    filterDrawer?.classList.remove('open');
+    filterOverlay?.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+
+  mobileFilterBtn?.addEventListener('click', () => {
+    renderFilters('mobile-filter-content');
+    filterDrawer?.classList.add('open');
+    filterOverlay?.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+
+  filterDrawerClose?.addEventListener('click', closeMobileFilter);
+  filterOverlay?.addEventListener('click', closeMobileFilter);
+
+  document.getElementById('filter-apply-mobile')?.addEventListener('click', () => {
+    closeMobileFilter();
+    renderProducts();
+  });
+
+  document.getElementById('filter-clear-mobile')?.addEventListener('click', () => {
+    clearAllFilters();
+    closeMobileFilter();
+  });
+
+  // Initial render
+  renderFilters('desktop-filter-panel');
+  renderProducts();
+})();
+</script>
+</body>
+</html>

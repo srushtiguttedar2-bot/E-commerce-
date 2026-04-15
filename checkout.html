@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Secure checkout — A2B Exports. Complete your order with encrypted payment processing.">
+  <title>Checkout — A2B Exports</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/images/logo.png" type="image/png">
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div class="page-loader" id="page-loader">
+  <div class="loader-logo">A2B</div>
+  <div class="loader-bar"><div class="loader-progress"></div></div>
+</div>
+
+<!-- NAVBAR (minimal) -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/images/logo.png" alt="A2B Exports" class="nav-logo-img">
+      <div class="nav-logo-text"><div class="brand-name">A2B</div><div class="brand-sub">Exports</div></div>
+    </a>
+    <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;color:var(--clr-text-muted)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      Secure Checkout
+    </div>
+    <div class="nav-actions">
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobile-nav">
+  <div class="mobile-nav-inner">
+    <a href="index.html" class="mobile-nav-link">🏠 Home</a>
+    <a href="products.html" class="mobile-nav-link">🛍️ Products</a>
+  </div>
+</div>
+
+<!-- CHECKOUT SECTION -->
+<section class="checkout-section">
+  <div class="container">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Checkout breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">›</span>
+      <a href="products.html">Products</a>
+      <span class="breadcrumb-sep">›</span>
+      <span class="breadcrumb-current">Checkout</span>
+    </nav>
+
+    <h1 class="section-title" style="margin-bottom:var(--spacing-xl)">Secure Checkout</h1>
+
+    <!-- Empty Cart State -->
+    <div id="empty-cart-msg" style="display:none;text-align:center;padding:4rem 0">
+      <div style="font-size:3rem;margin-bottom:1rem">🛒</div>
+      <h2 style="color:var(--clr-white);margin-bottom:0.75rem">Your cart is empty</h2>
+      <p style="color:var(--clr-text-muted);margin-bottom:1.5rem">Add some products before checking out.</p>
+      <a href="products.html" class="btn btn-primary btn-lg">Shop Now</a>
+    </div>
+
+    <!-- Checkout Grid -->
+    <div class="checkout-grid" id="checkout-grid">
+
+      <!-- LEFT: Forms -->
+      <div class="checkout-form-section">
+
+        <!-- 1. Contact Info -->
+        <div class="form-card">
+          <div class="form-card-title">
+            <span class="form-card-num">1</span>
+            Contact Information
+          </div>
+          <div class="form-row cols-2">
+            <div class="form-group">
+              <label class="form-label" for="first-name">First Name *</label>
+              <input class="form-control" type="text" id="first-name" placeholder="Priya" required autocomplete="given-name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="last-name">Last Name *</label>
+              <input class="form-control" type="text" id="last-name" placeholder="Sharma" required autocomplete="family-name">
+            </div>
+          </div>
+          <div class="form-row cols-2">
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address *</label>
+              <input class="form-control" type="email" id="email" placeholder="priya@example.com" required autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone Number *</label>
+              <input class="form-control" type="tel" id="phone" placeholder="+91 98765 43210" required autocomplete="tel">
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Shipping Address -->
+        <div class="form-card">
+          <div class="form-card-title">
+            <span class="form-card-num">2</span>
+            Shipping Address
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="address">Street Address *</label>
+              <input class="form-control" type="text" id="address" placeholder="42, Marine Lines, Flat 3B" required autocomplete="street-address">
+            </div>
+          </div>
+          <div class="form-row cols-2">
+            <div class="form-group">
+              <label class="form-label" for="city">City *</label>
+              <input class="form-control" type="text" id="city" placeholder="Mumbai" required autocomplete="address-level2">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="state">State / Province *</label>
+              <input class="form-control" type="text" id="state-field" placeholder="Maharashtra" required autocomplete="address-level1">
+            </div>
+          </div>
+          <div class="form-row cols-2">
+            <div class="form-group">
+              <label class="form-label" for="pincode">PIN / Postal Code *</label>
+              <input class="form-control" type="text" id="pincode" placeholder="400001" required autocomplete="postal-code">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="country">Country *</label>
+              <select class="form-control" id="country" required autocomplete="country-name">
+                <option value="">Select Country</option>
+                <option value="IN" selected>🇮🇳 India</option>
+                <option value="US">🇺🇸 United States</option>
+                <option value="GB">🇬🇧 United Kingdom</option>
+                <option value="AE">🇦🇪 UAE</option>
+                <option value="SG">🇸🇬 Singapore</option>
+                <option value="AU">🇦🇺 Australia</option>
+                <option value="CA">🇨🇦 Canada</option>
+                <option value="DE">🇩🇪 Germany</option>
+                <option value="FR">🇫🇷 France</option>
+                <option value="JP">🇯🇵 Japan</option>
+                <option value="Other">🌐 Other</option>
+              </select>
+            </div>
+          </div>
+          <!-- Shipping Method -->
+          <div style="margin-top:var(--spacing-md)">
+            <div class="form-label" style="margin-bottom:var(--spacing-sm)">Shipping Method</div>
+            <div style="display:flex;flex-direction:column;gap:0.5rem">
+              <label class="payment-option selected" id="ship-standard">
+                <input type="radio" name="shipping" value="standard" checked>
+                <div>
+                  <div class="payment-label">🚢 Standard Shipping (3–7 days)</div>
+                  <div class="payment-sub" id="shipping-price-label">Free on orders ₹2000+ · otherwise ₹199</div>
+                </div>
+              </label>
+              <label class="payment-option" id="ship-express">
+                <input type="radio" name="shipping" value="express">
+                <div>
+                  <div class="payment-label">✈️ Express Shipping (1–2 days)</div>
+                  <div class="payment-sub">₹599 · Priority worldwide delivery</div>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Payment -->
+        <div class="form-card">
+          <div class="form-card-title">
+            <span class="form-card-num">3</span>
+            Payment Method
+          </div>
+
+          <div class="payment-methods" id="payment-methods">
+            <label class="payment-option selected" id="pm-card">
+              <input type="radio" name="payment" value="card" checked onchange="switchPayment('card')">
+              <span class="payment-icon">💳</span>
+              <div>
+                <div class="payment-label">Credit / Debit Card</div>
+                <div class="payment-sub">Visa, Mastercard, RuPay, Amex</div>
+              </div>
+            </label>
+            <label class="payment-option" id="pm-upi">
+              <input type="radio" name="payment" value="upi" onchange="switchPayment('upi')">
+              <span class="payment-icon">📱</span>
+              <div>
+                <div class="payment-label">UPI / GPay / PhonePe</div>
+                <div class="payment-sub">Instant bank transfer</div>
+              </div>
+            </label>
+            <label class="payment-option" id="pm-netbanking">
+              <input type="radio" name="payment" value="netbanking" onchange="switchPayment('netbanking')">
+              <span class="payment-icon">🏦</span>
+              <div>
+                <div class="payment-label">Net Banking</div>
+                <div class="payment-sub">All major Indian banks</div>
+              </div>
+            </label>
+            <label class="payment-option" id="pm-cod">
+              <input type="radio" name="payment" value="cod" onchange="switchPayment('cod')">
+              <span class="payment-icon">💵</span>
+              <div>
+                <div class="payment-label">Cash on Delivery</div>
+                <div class="payment-sub">Available for domestic orders only (₹49 COD charge)</div>
+              </div>
+            </label>
+          </div>
+
+          <!-- Card Details Panel -->
+          <div id="card-details" style="margin-top:var(--spacing-lg)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="card-number">Card Number</label>
+                <input class="form-control" type="text" id="card-number" placeholder="1234  5678  9012  3456" maxlength="19" autocomplete="cc-number">
+              </div>
+            </div>
+            <div class="form-row cols-2">
+              <div class="form-group">
+                <label class="form-label" for="card-expiry">Expiry Date</label>
+                <input class="form-control" type="text" id="card-expiry" placeholder="MM / YY" maxlength="7" autocomplete="cc-exp">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="card-cvv">CVV</label>
+                <input class="form-control" type="password" id="card-cvv" placeholder="•••" maxlength="4" autocomplete="cc-csc">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="card-name">Name on Card</label>
+              <input class="form-control" type="text" id="card-name" placeholder="PRIYA SHARMA" autocomplete="cc-name">
+            </div>
+          </div>
+
+          <!-- UPI Panel -->
+          <div id="upi-details" style="display:none;margin-top:var(--spacing-lg)">
+            <div class="form-group">
+              <label class="form-label" for="upi-id">UPI ID</label>
+              <input class="form-control" type="text" id="upi-id" placeholder="yourname@upi">
+            </div>
+          </div>
+
+          <!-- Security Note -->
+          <div style="margin-top:var(--spacing-lg);display:flex;align-items:center;gap:0.5rem;padding:0.75rem 1rem;background:rgba(76,175,125,0.06);border:1px solid rgba(76,175,125,0.2);border-radius:var(--radius-md)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" style="color:var(--clr-success);flex-shrink:0"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            <span style="font-size:0.78rem;color:var(--clr-text-muted)">Your payment information is encrypted with 256-bit SSL. We never store your card details.</span>
+          </div>
+        </div>
+
+        <!-- Place Order -->
+        <button class="btn btn-primary btn-full btn-lg" id="place-order-btn" onclick="placeOrder()" style="font-size:1.05rem">
+          🔒 Place Order Securely
+        </button>
+        <p style="text-align:center;font-size:0.75rem;color:var(--clr-text-muted);margin-top:0.75rem">
+          By placing this order, you agree to our <a href="#" style="color:var(--clr-gold)">Terms of Service</a> and <a href="#" style="color:var(--clr-gold)">Privacy Policy</a>.
+        </p>
+      </div>
+
+      <!-- RIGHT: Order Summary -->
+      <div>
+        <div class="order-summary-card">
+          <div class="form-card-title" style="margin-bottom:var(--spacing-lg)">
+            📋 Order Summary
+          </div>
+
+          <div class="order-items" id="order-items-list">
+            <!-- JS rendered -->
+          </div>
+
+          <!-- Coupon -->
+          <div class="coupon-row">
+            <input type="text" class="coupon-input" id="coupon-input" placeholder="Enter coupon code" aria-label="Coupon code">
+            <button class="btn btn-outline btn-sm" id="apply-coupon" onclick="applyCoupon()">Apply</button>
+          </div>
+
+          <!-- Summary -->
+          <div class="summary-rows">
+            <div class="summary-row"><span>Subtotal</span><span class="cart-subtotal">₹0</span></div>
+            <div class="summary-row"><span>Shipping</span><span class="cart-shipping">₹0</span></div>
+            <div class="summary-row" id="coupon-row" style="display:none;color:var(--clr-success)">
+              <span>Coupon (A2B10)</span><span id="coupon-discount">−₹0</span>
+            </div>
+            <div class="summary-row"><span>GST (18%)</span><span class="cart-tax">₹0</span></div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <span class="cart-total">₹0</span>
+            </div>
+          </div>
+
+          <!-- Trust badges -->
+          <div style="display:flex;flex-direction:column;gap:0.5rem;margin-top:var(--spacing-lg);padding-top:var(--spacing-md);border-top:1px solid var(--clr-border)">
+            <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.78rem;color:var(--clr-text-muted)">
+              <span>🛡️</span> 100% Secure & Encrypted Payment
+            </div>
+            <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.78rem;color:var(--clr-text-muted)">
+              <span>♻️</span> 30-Day Hassle-Free Returns
+            </div>
+            <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.78rem;color:var(--clr-text-muted)">
+              <span>🌍</span> Ships Worldwide with Tracking
+            </div>
+            <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.78rem;color:var(--clr-text-muted)">
+              <span>📦</span> ISO 9001:2015 Certified Quality
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ORDER SUCCESS MODAL -->
+<div id="success-overlay" style="display:none;position:fixed;inset:0;background:rgba(10,15,30,0.97);z-index:2000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(20px)">
+  <div style="text-align:center;padding:var(--spacing-2xl);max-width:480px;width:100%;">
+    <div class="success-icon">✅</div>
+    <h2 style="font-family:var(--font-serif);font-size:2rem;color:var(--clr-white);margin-bottom:0.75rem">Order Placed!</h2>
+    <p style="color:var(--clr-text-muted);margin-bottom:var(--spacing-lg);line-height:1.7">
+      Thank you for your order! Your order <strong style="color:var(--clr-gold)" id="order-number">#A2B-0001</strong> has been confirmed.
+      You'll receive a confirmation email shortly.
+    </p>
+    <div style="background:var(--clr-glass);border:1px solid var(--clr-border);border-radius:var(--radius-md);padding:var(--spacing-md);margin-bottom:var(--spacing-xl);text-align:left;font-size:0.85rem;color:var(--clr-text-muted)">
+      <div>📅 Expected Delivery: <span style="color:var(--clr-white)" id="delivery-date">—</span></div>
+      <div style="margin-top:0.35rem">📬 Tracking will be emailed within 24 hours</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0.75rem">
+      <a href="products.html" class="btn btn-primary btn-full btn-lg">Continue Shopping</a>
+      <a href="index.html" class="btn btn-ghost btn-full">Return to Home</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+/* ── Checkout Page Logic ── */
+(function initCheckout() {
+  const emptyMsg   = document.getElementById('empty-cart-msg');
+  const checkoutGrid = document.getElementById('checkout-grid');
+
+  // Show/hide based on cart
+  if (Cart.items.length === 0) {
+    emptyMsg.style.display = 'block';
+    checkoutGrid.style.display = 'none';
+    return;
+  }
+
+  // Render order items
+  function renderOrderItems() {
+    document.getElementById('order-items-list').innerHTML = Cart.items.map(item => `
+      <div class="order-item">
+        <img class="order-item-img" src="${item.image}" alt="${item.name}" loading="lazy">
+        <div class="order-item-info">
+          <div class="order-item-name">${item.name.split('—')[0].trim()}</div>
+          <div class="order-item-qty">Qty: ${item.qty}</div>
+        </div>
+        <div class="order-item-price">${formatINR(item.price * item.qty)}</div>
+      </div>`).join('');
+  }
+
+  renderOrderItems();
+  renderCartSummary();
+
+  // Card number formatting
+  document.getElementById('card-number')?.addEventListener('input', function() {
+    this.value = this.value.replace(/\D/g, '').replace(/(.{4})/g, '$1  ').trim().slice(0, 19);
+  });
+
+  // Expiry formatting
+  document.getElementById('card-expiry')?.addEventListener('input', function() {
+    this.value = this.value.replace(/\D/g, '').replace(/^(\d{2})(\d)/, '$1 / $2').slice(0, 7);
+  });
+
+  // Shipping selection styling
+  document.querySelectorAll('input[name="shipping"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+      document.querySelectorAll('#ship-standard, #ship-express').forEach(el => el.classList.remove('selected'));
+      this.closest('label')?.classList.add('selected');
+    });
+  });
+})();
+
+// Switch payment panel
+window.switchPayment = (type) => {
+  document.querySelectorAll('.payment-option').forEach(el => {
+    el.classList.remove('selected');
+    const radio = el.querySelector('input[value]');
+    if (radio?.value === type) el.classList.add('selected');
+  });
+  document.getElementById('card-details').style.display = type === 'card' ? '' : 'none';
+  document.getElementById('upi-details').style.display  = type === 'upi'  ? '' : 'none';
+};
+
+// Apply coupon
+window.applyCoupon = () => {
+  const code = document.getElementById('coupon-input')?.value.trim().toUpperCase();
+  if (code === 'A2B10') {
+    const discount = Math.round(Cart.subtotal * 0.1);
+    document.getElementById('coupon-row').style.display = 'flex';
+    document.getElementById('coupon-discount').textContent = `−${formatINR(discount)}`;
+    showToast('🎉 Coupon A2B10 applied! 10% OFF', 'success');
+  } else if (code) {
+    showToast('Invalid coupon code. Try "A2B10"', 'error');
+  }
+};
+
+// Place order
+window.placeOrder = () => {
+  const requiredFields = ['first-name', 'last-name', 'email', 'phone', 'address', 'city', 'state-field', 'pincode'];
+  const missing = requiredFields.filter(id => !document.getElementById(id)?.value.trim());
+
+  if (missing.length) {
+    showToast('Please fill in all required fields', 'error');
+    document.getElementById(missing[0])?.focus();
+    return;
+  }
+
+  const country = document.getElementById('country')?.value;
+  if (!country) { showToast('Please select a country', 'error'); return; }
+
+  const btn = document.getElementById('place-order-btn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Processing…';
+
+  setTimeout(() => {
+    Cart.clear();
+    const orderNum = '#A2B-' + String(Math.floor(Math.random() * 9000) + 1000);
+    const deliveryDate = new Date();
+    deliveryDate.setDate(deliveryDate.getDate() + 5);
+    document.getElementById('order-number').textContent = orderNum;
+    document.getElementById('delivery-date').textContent = deliveryDate.toLocaleDateString('en-IN', { weekday:'long', month:'long', day:'numeric' });
+
+    const overlay = document.getElementById('success-overlay');
+    overlay.style.display = 'flex';
+    btn.disabled = false;
+    btn.textContent = '🔒 Place Order Securely';
+  }, 2000);
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A2B Exports — India's premier online export marketplace. Discover premium spices, textiles, handicrafts, jewellery, teas and leather goods crafted by India's finest artisans.">
+  <meta property="og:title" content="A2B Exports — Premium Indian Export Marketplace">
+  <meta property="og:description" content="Shop authentic Indian spices, textiles, handicrafts, jewellery and more.">
+  <title>A2B Exports — Premium Indian Export Marketplace</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/images/logo.png" type="image/png">
+</head>
+<body>
+
+<!-- ══ PAGE LOADER ══ -->
+<div class="page-loader" id="page-loader" aria-label="Loading">
+  <div class="loader-logo">A2B</div>
+  <div class="loader-bar"><div class="loader-progress"></div></div>
+</div>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+
+    <!-- Logo -->
+    <a href="index.html" class="nav-logo" aria-label="A2B Exports Home">
+      <img src="assets/images/logo.png" alt="A2B Exports Logo" class="nav-logo-img">
+      <div class="nav-logo-text">
+        <div class="brand-name">A2B</div>
+        <div class="brand-sub">Exports</div>
+      </div>
+    </a>
+
+    <!-- Desktop Links -->
+    <ul class="nav-links" role="list">
+      <li><a href="index.html"    class="nav-link active">Home</a></li>
+      <li><a href="products.html" class="nav-link">Products</a></li>
+      <li><a href="#categories"   class="nav-link">Categories</a></li>
+      <li><a href="#about"        class="nav-link">About</a></li>
+      <li><a href="#contact"      class="nav-link">Contact</a></li>
+    </ul>
+
+    <!-- Nav Actions -->
+    <div class="nav-actions">
+      <!-- Search -->
+      <button class="nav-icon-btn" data-open-search id="search-btn" aria-label="Search products" title="Search (Ctrl+K)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+
+      <!-- Cart -->
+      <button class="nav-icon-btn" data-open-cart id="cart-btn" aria-label="Open shopping cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count" style="display:none">0</span>
+      </button>
+
+      <!-- Hamburger (mobile) -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+  </div>
+</nav>
+
+<!-- ══ MOBILE NAV ══ -->
+<div class="mobile-nav" id="mobile-nav" role="dialog" aria-label="Mobile navigation">
+  <div class="mobile-nav-inner">
+
+    <!-- Mobile Search -->
+    <div class="mobile-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search products…" id="mobile-search-input" aria-label="Search products">
+    </div>
+
+    <a href="index.html"    class="mobile-nav-link active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+      Home
+    </a>
+    <a href="products.html" class="mobile-nav-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      Products
+    </a>
+    <a href="#categories"   class="mobile-nav-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Categories
+    </a>
+    <a href="#about"        class="mobile-nav-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      About
+    </a>
+    <a href="#contact"      class="mobile-nav-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.63A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.72 6.72l1.28-1.27c.56-.58 1.4-.79 2.11-.45.911.339 1.854.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      Contact
+    </a>
+
+    <div class="mobile-nav-divider"></div>
+
+    <button class="btn btn-primary btn-full" data-open-cart>
+      🛒 View Cart (<span class="cart-count">0</span>)
+    </button>
+  </div>
+</div>
+
+<!-- ══ SEARCH OVERLAY ══ -->
+<div class="search-overlay" id="search-overlay" role="dialog" aria-label="Search">
+  <div class="search-overlay-inner">
+    <form class="search-form" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="search-input" type="text" placeholder="Search spices, teas, textiles…" autocomplete="off" aria-label="Search">
+      <button type="button" class="search-close" aria-label="Close search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </form>
+    <div class="search-hints">
+      <span class="search-hint-label">Popular:</span>
+      <span class="search-hint-tag">Saffron</span>
+      <span class="search-hint-tag">Darjeeling Tea</span>
+      <span class="search-hint-tag">Silk Saree</span>
+      <span class="search-hint-tag">Brass Lamp</span>
+      <span class="search-hint-tag">Kundan</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CART SIDEBAR ══ -->
+<div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
+<aside class="cart-sidebar" id="cart-sidebar" role="complementary" aria-label="Shopping cart">
+  <div class="cart-header">
+    <div class="cart-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Shopping Cart
+    </div>
+    <button class="cart-close-btn" id="cart-close" aria-label="Close cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="cart-items" id="cart-items"></div>
+
+  <div class="cart-footer">
+    <div class="cart-summary-row">
+      <span>Subtotal</span>
+      <span class="cart-subtotal">₹0</span>
+    </div>
+    <div class="cart-summary-row">
+      <span>Shipping</span>
+      <span class="cart-shipping">₹199</span>
+    </div>
+    <div class="cart-summary-row">
+      <span>GST (18%)</span>
+      <span class="cart-tax">₹0</span>
+    </div>
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-price cart-total">₹0</span>
+    </div>
+    <div class="cart-checkout-actions">
+      <a href="checkout.html" class="btn btn-primary btn-full" id="checkout-btn">Proceed to Checkout →</a>
+      <button class="btn btn-ghost btn-full" onclick="closeCart()">Continue Shopping</button>
+    </div>
+  </div>
+</aside>
+
+<!-- ══ HERO SECTION ══ -->
+<section class="hero" id="hero" aria-label="Hero banner">
+  <div class="hero-bg">
+    <img src="assets/images/hero_banner.png" alt="Premium Indian export products" loading="eager">
+    <div class="hero-bg-overlay"></div>
+  </div>
+  <div class="hero-particles" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="hero-tag-dot"></span>
+        India's Premier Export Marketplace
+      </div>
+
+      <h1 class="hero-title">
+        Crafted in India,<br>
+        Curated for the <span class="highlight">World</span>
+      </h1>
+
+      <p class="hero-desc">
+        From the saffron fields of Kashmir to the silk looms of Varanasi —
+        A2B Exports brings India's finest artisanal goods to global markets.
+        Quality guaranteed. Export-certified.
+      </p>
+
+      <div class="hero-actions">
+        <a href="products.html" class="btn btn-primary btn-lg" id="shop-now-btn">
+          Shop Now
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#about" class="btn btn-ghost btn-lg" id="learn-more-btn">Learn More</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-target="5000">5000</span>
+          <span class="hero-stat-label">Products Exported</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-target="40">40</span>
+          <span class="hero-stat-label">Countries Reached</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-target="12000">12,000</span>
+          <span class="hero-stat-label">Happy Customers</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-target="98">98</span>
+          <span class="hero-stat-label">% Satisfaction Rate</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <span class="hero-scroll-text">Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══ MARQUEE ══ -->
+<div class="marquee-section" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>Free Shipping on Orders above ₹2000</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>ISO 9001:2015 Certified Quality</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Export to 40+ Countries</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>100% Authentic Indian Products</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Secure & Encrypted Payments</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Express Worldwide Delivery</span><span class="marquee-dot"></span></div>
+    <!-- Duplicate for seamless loop -->
+    <div class="marquee-item"><span>Free Shipping on Orders above ₹2000</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>ISO 9001:2015 Certified Quality</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Export to 40+ Countries</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>100% Authentic Indian Products</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Secure & Encrypted Payments</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Express Worldwide Delivery</span><span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<!-- ══ CATEGORIES ══ -->
+<section class="categories-section" id="categories">
+  <div class="container">
+    <div class="categories-header reveal">
+      <div class="section-tag">Explore</div>
+      <h2 class="section-title">Shop by Category</h2>
+      <p class="section-subtitle" style="margin:0 auto">Explore our curated collection of India's finest export-quality goods across six premium categories.</p>
+    </div>
+    <div class="categories-grid" id="categories-grid"></div>
+  </div>
+</section>
+
+<!-- ══ FEATURED PRODUCTS ══ -->
+<section class="products-section" id="products">
+  <div class="container">
+    <div class="products-header">
+      <div>
+        <div class="section-tag reveal">Our Collection</div>
+        <h2 class="section-title reveal">Featured Products</h2>
+      </div>
+      <a href="products.html" class="btn btn-outline reveal">View All Products →</a>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="products-filters">
+      <button class="filter-btn active" data-filter="all" id="filter-all">All</button>
+      <button class="filter-btn" data-filter="Spices" id="filter-spices">🌶️ Spices & Oils</button>
+      <button class="filter-btn" data-filter="Teas" id="filter-teas">🍵 Premium Teas</button>
+      <button class="filter-btn" data-filter="Textiles" id="filter-textiles">🧵 Textiles</button>
+      <button class="filter-btn" data-filter="Jewelry" id="filter-jewelry">💎 Jewellery</button>
+      <button class="filter-btn" data-filter="Handicrafts" id="filter-handicrafts">🏺 Handicrafts</button>
+      <button class="filter-btn" data-filter="Leather Goods" id="filter-leather">👜 Leather</button>
+    </div>
+
+    <div class="products-grid" id="home-products-grid"></div>
+  </div>
+</section>
+
+<!-- ══ SPECIAL OFFER BANNER ══ -->
+<section class="offer-banner" id="offers">
+  <div class="container">
+    <div class="offer-inner">
+      <div>
+        <div class="section-tag">Limited Time</div>
+        <h2 class="section-title" style="margin-bottom:0.5rem">Grand Export Sale</h2>
+        <p style="color:var(--clr-text-muted); margin-bottom:var(--spacing-lg); font-size:0.95rem;">
+          Up to <span class="text-gold" style="font-weight:700">40% OFF</span> on our premium collection.
+          Free worldwide shipping on orders above ₹5000.
+        </p>
+        <div class="countdown" aria-label="Sale countdown timer">
+          <div class="countdown-item">
+            <span class="countdown-num" id="cd-days">00</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-num" id="cd-hours">00</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-num" id="cd-minutes">00</span>
+            <span class="countdown-label">Mins</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-num" id="cd-seconds">00</span>
+            <span class="countdown-label">Secs</span>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:4rem; margin-bottom:1rem;">🎁</div>
+        <a href="products.html" class="btn btn-primary btn-lg" id="claim-offer-btn">
+          Claim Offer Now
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <p style="font-size:0.75rem; color:var(--clr-text-muted); margin-top:0.75rem;">*T&amp;C Apply. Limited stock available.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES / WHY US ══ -->
+<section class="features-section" id="about">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:var(--spacing-2xl)">
+      <div class="section-tag">Why A2B Exports</div>
+      <h2 class="section-title">The A2B Advantage</h2>
+      <p class="section-subtitle" style="margin:0 auto">We bridge India's finest craftsmanship with global markets through quality, trust and transparency.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card reveal animate-delay-1">
+        <div class="feature-icon">🛡️</div>
+        <div class="feature-title">100% Authenticity</div>
+        <p class="feature-desc">Every product is sourced directly from verified artisans and certified export-quality manufacturers across India.</p>
+      </div>
+      <div class="feature-card reveal animate-delay-2">
+        <div class="feature-icon">🌍</div>
+        <div class="feature-title">Global Shipping</div>
+        <p class="feature-desc">We ship to 40+ countries with full customs documentation, insurance, and real-time tracking from dispatch to delivery.</p>
+      </div>
+      <div class="feature-card reveal animate-delay-3">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-title">Secure Payments</div>
+        <p class="feature-desc">PCI-DSS compliant payment processing with SSL encryption. Supports UPI, cards, net banking, and international wallets.</p>
+      </div>
+      <div class="feature-card reveal animate-delay-4">
+        <div class="feature-icon">♻️</div>
+        <div class="feature-title">Easy Returns</div>
+        <p class="feature-desc">30-day hassle-free return policy. Not satisfied? We'll arrange a full refund or replacement — no questions asked.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section class="testimonials-section" id="testimonials">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:var(--spacing-2xl)">
+      <div class="section-tag">What Customers Say</div>
+      <h2 class="section-title">Trusted Worldwide</h2>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal animate-delay-1">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">"The Kashmir saffron is absolutely divine — the most intense aroma I've encountered. My Michelin restaurant clients are thrilled. A2B Exports has been a game-changer for our kitchen."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JM</div>
+          <div>
+            <div class="author-name">Jean-Michel Leblanc</div>
+            <div class="author-location">Paris, France — Executive Chef</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal animate-delay-2">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">"We import Banarasi silk sarees for our luxury boutique in Dubai. A2B Exports' quality and packaging is unmatched. They understand export compliance better than anyone else."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">FA</div>
+          <div>
+            <div class="author-name">Fatima Al-Rashidi</div>
+            <div class="author-location">Dubai, UAE — Luxury Boutique Owner</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal animate-delay-3">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">"Darjeeling First Flush through A2B is exceptional. Delivered to Singapore in 4 days with full temperature-controlled packaging. My tea club members are obsessed."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">LW</div>
+          <div>
+            <div class="author-name">Li Wei</div>
+            <div class="author-location">Singapore — Premium Tea Importer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ NEWSLETTER ══ -->
+<section class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-inner reveal">
+      <div class="section-tag" style="justify-content:center">Exclusive Access</div>
+      <h2 class="section-title">Join the A2B Circle</h2>
+      <p class="section-subtitle" style="margin:0 auto; color:var(--clr-text-muted)">
+        Get first access to new collections, exclusive export deals, and artisan stories delivered to your inbox.
+      </p>
+      <form class="newsletter-form" id="newsletter-form" novalidate>
+        <input type="email" class="newsletter-input" placeholder="Enter your email address…" required aria-label="Email address" id="newsletter-email">
+        <button type="submit" class="btn btn-primary" id="subscribe-btn">Subscribe</button>
+      </form>
+      <p style="font-size:0.72rem; color:var(--clr-text-muted); margin-top:0.75rem">
+        🔒 No spam. Unsubscribe anytime. We respect your privacy.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer" id="contact" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- Brand -->
+      <div>
+        <a href="index.html" class="nav-logo footer-brand" style="margin-bottom:var(--spacing-md)">
+          <img src="assets/images/logo.png" alt="A2B Exports" class="nav-logo-img">
+          <div class="nav-logo-text">
+            <div class="brand-name">A2B</div>
+            <div class="brand-sub">Exports</div>
+          </div>
+        </a>
+        <p class="footer-desc">
+          India's premier online export marketplace, connecting global buyers with India's finest artisans and manufacturers since 2018.
+        </p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Twitter / X">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+          </a>
+          <a href="https://wa.me/919876543210" class="social-btn" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links" role="list">
+          <li><a href="index.html" class="footer-link">Home</a></li>
+          <li><a href="products.html" class="footer-link">All Products</a></li>
+          <li><a href="#categories" class="footer-link">Categories</a></li>
+          <li><a href="#about" class="footer-link">About Us</a></li>
+          <li><a href="#testimonials" class="footer-link">Testimonials</a></li>
+          <li><a href="#contact" class="footer-link">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Categories -->
+      <div>
+        <div class="footer-heading">Categories</div>
+        <ul class="footer-links" role="list">
+          <li><a href="products.html?category=spices"      class="footer-link">🌶️ Spices &amp; Oils</a></li>
+          <li><a href="products.html?category=teas"        class="footer-link">🍵 Premium Teas</a></li>
+          <li><a href="products.html?category=textiles"    class="footer-link">🧵 Textiles</a></li>
+          <li><a href="products.html?category=handicrafts" class="footer-link">🏺 Handicrafts</a></li>
+          <li><a href="products.html?category=jewelry"     class="footer-link">💎 Jewellery</a></li>
+          <li><a href="products.html?category=leather"     class="footer-link">👜 Leather Goods</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <div class="footer-heading">Contact Us</div>
+        <div class="footer-contact-item">
+          <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>42, Export Plaza, MIDC Andheri East, Mumbai — 400 093, Maharashtra, India</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.63A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.72 6.72l1.28-1.27c.56-.58 1.4-.79 2.11-.45.911.339 1.854.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          <span>+91 98765 43210</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>hello@a2bexports.com</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Mon–Sat: 9:00 AM – 6:00 PM IST</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p class="footer-copyright">
+        © 2024 A2B Exports Pvt. Ltd. All rights reserved.
+      </p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Shipping Policy</a>
+        <a href="#">Refund Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ BACK TO TOP ══ -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<!-- ══ TOAST CONTAINER ══ -->
+<div class="toast-container" role="status" aria-live="polite"></div>
+
+<!-- ══ SCRIPTS ══ -->
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
